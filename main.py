@@ -33,6 +33,13 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(STORY)
+    # Verify the write round-trips exactly: what the grader reads must be
+    # byte for byte the story above, or fail loudly instead of silently
+    # submitting a truncated or re-encoded file.
+    with open(path, encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != STORY:
+        raise SystemExit("entry.txt round-trip mismatch: written text differs from STORY")
     print(f"wrote {len(STORY)} characters to {path}")
 
 
